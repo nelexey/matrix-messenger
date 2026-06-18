@@ -1,0 +1,73 @@
+server_name: "YOUR_DOMAIN"              # e.g. example.com
+pid_file: /data/homeserver.pid
+public_baseurl: "https://matrix.YOUR_DOMAIN"
+
+listeners:
+  - port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: false
+
+database:
+  name: psycopg2
+  args:
+    user: synapse
+    password: "YOUR_POSTGRES_PASSWORD"    # must match POSTGRES_PASSWORD in .env
+    database: synapse
+    host: postgres
+    cp_min: 2
+    cp_max: 5
+
+log_config: "/data/log.config"
+media_store_path: /data/media_store
+max_upload_size: 20M
+url_preview_enabled: true
+url_preview_ip_range_blacklist:
+  - '127.0.0.0/8'
+  - '10.0.0.0/8'
+  - '172.16.0.0/12'
+  - '192.168.0.0/16'
+
+forgotten_room_retention_period: 7d
+
+enable_registration: true
+registration_requires_token: true
+registration_shared_secret: "YOUR_REGISTRATION_SECRET"  # generate: openssl rand -hex 32
+
+federation_domain_whitelist: null
+
+turn_uris:
+  - "turn:matrix.YOUR_DOMAIN:3478?transport=udp"
+  - "turn:matrix.YOUR_DOMAIN:3478?transport=tcp"
+  - "turns:matrix.YOUR_DOMAIN:5349?transport=udp"
+  - "turns:matrix.YOUR_DOMAIN:5349?transport=tcp"
+turn_shared_secret: "YOUR_TURN_SECRET"  # generate: openssl rand -hex 32
+turn_user_lifetime: 86400000
+turn_allow_guests: false
+
+macaroon_secret_key: "YOUR_MACAROON_SECRET"  # generate: openssl rand -hex 32
+form_secret: "YOUR_FORM_SECRET"              # generate: openssl rand -hex 32
+signing_key_path: "/data/YOUR_DOMAIN.signing.key"
+
+trusted_key_servers:
+  - server_name: "matrix.org"
+
+suppress_key_server_warning: true
+
+federation_rr_transactions_per_room_per_second: 10
+rc_message:
+  per_second: 5
+  burst_count: 20
+
+caches:
+  global_factor: 0.5
+
+retention:
+  enabled: false
+report_stats: false
+
+experimental_features:
+  msc3401_enabled: true

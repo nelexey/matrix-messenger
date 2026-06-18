@@ -1,0 +1,10 @@
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50060
+  use_external_ip: true
+keys:
+  YOUR_LIVEKIT_KEY: YOUR_LIVEKIT_SECRET  # must match LIVEKIT_KEY and LIVEKIT_SECRET in .env
+logging:
+  level: info
